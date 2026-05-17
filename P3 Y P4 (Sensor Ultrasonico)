@@ -1,0 +1,116 @@
+#include <HTTPClient.h>
+
+#include <WiFi.h>
+
+
+// ðŸ”¹ ConfiguraciÃ³n TagoIO
+
+const char* serverAddress = "http://api.tago.io/data";
+
+const char* tokenHeader = "DEVICE_TOKEN";
+
+
+// ðŸ”¹ WiFi
+
+const char* ssid = "WIFI";
+
+const char* password = "CONTRASEÑA";
+
+
+// ðŸ”¹ Pines ultrasÃ³nico
+
+#define TRIG_PIN 5
+
+#define ECHO_PIN 18
+
+
+void setup() {
+
+Serial.begin(115200);
+
+
+pinMode(TRIG_PIN, OUTPUT);
+
+pinMode(ECHO_PIN, INPUT);
+
+
+WiFi.begin(ssid, password);
+
+while (WiFi.status() != WL_CONNECTED) { 
+
+delay(500); 
+
+Serial.print("."); 
+
+}
+
+Serial.println("\nConectado!");
+
+}
+
+
+float medirDistancia() {
+
+digitalWrite(TRIG_PIN, LOW);
+
+delayMicroseconds(2);
+
+digitalWrite(TRIG_PIN, HIGH);
+
+delayMicroseconds(10);
+
+digitalWrite(TRIG_PIN, LOW);
+
+
+long duracion = pulseIn(ECHO_PIN, HIGH);
+
+float distancia = duracion * 0.034 / 2; // cm
+
+
+return distancia;
+
+}
+
+
+void loop() {
+
+float distancia = medirDistancia();
+
+
+if (distancia <= 0 || distancia > 400) {
+
+Serial.println("Error sensor");
+
+return;
+
+}
+
+
+Serial.print("Distancia: ");
+
+Serial.println(distancia);
+
+
+String postData = "[{\"variable\":\"distance\",\"value\":" + String(distancia) + "}]";
+
+
+HTTPClient http;
+
+http.begin(serverAddress);
+
+http.addHeader("Content-Type", "application/json");
+
+http.addHeader("Device-Token", tokenHeader);
+
+
+int statusCode = http.POST(postData);
+
+Serial.println(statusCode);
+
+
+http.end();
+
+
+delay(60000);
+
+}
