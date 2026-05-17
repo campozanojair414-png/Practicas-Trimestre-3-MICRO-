@@ -1,0 +1,43 @@
+#include <Adafruit_GFX.h>
+#include <Adafruit_ILI9341.h>
+#include <SPI.h>
+
+// Pines de la pantalla TFT
+#define TFT_CS   5
+#define TFT_DC   2
+#define TFT_RST  4
+
+Adafruit_ILI9341 tft = Adafruit_ILI9341(TFT_CS, TFT_DC, TFT_RST);
+
+void setup() {
+  tft.begin();
+  tft.setRotation(0);          // Pantalla en vertical
+  tft.fillScreen(ILI9341_BLACK);
+
+  // ====== TÍTULO ======
+  tft.setTextColor(ILI9341_WHITE);
+  tft.setTextSize(2);
+
+  String nombre = "NOMBRE";
+  int16_t x1, y1;
+  uint16_t w, h;
+
+  tft.getTextBounds(nombre, 0, 0, &x1, &y1, &w, &h);
+  int xTexto = (240 - w) / 2;   // Centrar horizontalmente
+  tft.setCursor(xTexto, 30);
+  tft.print(nombre);
+
+  // ====== CÍRCULOS DE COLORES PRIMARIOS ======
+  // Rojo (arriba, centrado)
+  tft.fillCircle(120, 100, 30, ILI9341_RED);
+
+  // Verde (abajo izquierda)
+  tft.fillCircle(70, 180, 30, ILI9341_GREEN);
+
+  // Azul (abajo derecha)
+  tft.fillCircle(170, 180, 30, ILI9341_BLUE);
+}
+
+void loop() {
+  // No se necesita código aquí
+}
