@@ -1,0 +1,41 @@
+#include <Adafruit_GFX.h>    // Librería de gráficos generales
+#include <Adafruit_ST7735.h> // Librería específica para el chip ST7735
+#include <SPI.h>
+
+// Definición de pines para la pantalla TFT
+#define TFT_CS     10
+#define TFT_RST    9  
+#define TFT_DC     8
+
+// Inicializamos la pantalla TFT
+Adafruit_ST7735 tft = Adafruit_ST7735(TFT_CS, TFT_DC, TFT_RST);
+
+// --- AQUÍ PEGAS EL CÓDIGO DE TU LOGO ---
+// Este es un ejemplo de un logo de flecha de 16x16 píxeles en formato monocromático.
+// Reemplaza esto con el código que generaste en Image2cpp.
+const unsigned char miLogo[] PROGMEM = {
+  0x00, 0x00, 0x00, 0x00, 0x01, 0x80, 0x03, 0xc0, 0x07, 0xe0, 0x0f, 0xf0, 0x1f, 0xf8, 0x3f, 0xfc,
+  0x1f, 0xf8, 0x1f, 0xf8, 0x1f, 0xf8, 0x1f, 0xf8, 0x1f, 0xf8, 0x1f, 0xf8, 0x00, 0x00, 0x00, 0x00
+};
+
+// Dimensiones de tu logo (cambia estos valores por los de tu imagen)
+#define LOGO_ANCHO  16
+#define LOGO_ALTO   16
+
+void setup() {
+  // Inicializar pantalla (usa INITR_BLACKTAB o INITR_REDTAB según tu modelo)
+  tft.initR(INITR_BLACKTAB); 
+  tft.fillScreen(ST7735_BLACK); // Fondo negro
+
+  // Calcular el centro de la pantalla para ubicar el logo
+  int x = (tft.width() - LOGO_ANCHO) / 2;
+  int y = (tft.height() - LOGO_ALTO) / 2;
+
+  // Dibujar el logo
+  // Parámetros: (X, Y, matriz_píxeles, ancho, alto, color_del_logo)
+  tft.drawBitmap(x, y, miLogo, LOGO_ANCHO, LOGO_ALTO, ST7735_WHITE);
+}
+
+void loop() {
+  // El logo se queda estático, no necesitamos nada en el loop por ahora
+}
